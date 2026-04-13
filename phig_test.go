@@ -10,7 +10,7 @@ import (
 )
 
 func TestConformance(t *testing.T) {
-	entries, err := os.ReadDir("../testdata")
+	entries, err := os.ReadDir("testdata")
 	if err != nil {
 		t.Skip("testdata directory not found:", err)
 	}
