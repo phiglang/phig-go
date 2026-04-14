@@ -10,7 +10,9 @@ import (
 )
 
 func TestConformance(t *testing.T) {
-	entries, err := os.ReadDir("testdata")
+	const testdataDir = "testdata"
+
+	entries, err := os.ReadDir(testdataDir)
 	if err != nil {
 		t.Skip("testdata directory not found:", err)
 	}
@@ -21,7 +23,7 @@ func TestConformance(t *testing.T) {
 		}
 		testName := strings.TrimSuffix(name, ".phig")
 		t.Run(testName, func(t *testing.T) {
-			phigData, err := os.ReadFile(filepath.Join("testdata", name))
+			phigData, err := os.ReadFile(filepath.Join(testdataDir, name))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34,7 +36,7 @@ func TestConformance(t *testing.T) {
 				return
 			}
 
-			jsonData, err := os.ReadFile(filepath.Join("testdata", testName+".json"))
+			jsonData, err := os.ReadFile(filepath.Join(testdataDir, testName+".json"))
 			if err != nil {
 				t.Fatal(err)
 			}
