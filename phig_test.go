@@ -21,7 +21,7 @@ func TestConformance(t *testing.T) {
 		}
 		testName := strings.TrimSuffix(name, ".phig")
 		t.Run(testName, func(t *testing.T) {
-			phigData, err := os.ReadFile(filepath.Join("../testdata", name))
+			phigData, err := os.ReadFile(filepath.Join("testdata", name))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -34,7 +34,7 @@ func TestConformance(t *testing.T) {
 				return
 			}
 
-			jsonData, err := os.ReadFile(filepath.Join("../testdata", testName+".json"))
+			jsonData, err := os.ReadFile(filepath.Join("testdata", testName+".json"))
 			if err != nil {
 				t.Fatal(err)
 			}
